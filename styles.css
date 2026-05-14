@@ -1,6 +1,34 @@
+:root {
+    --bg-color: #f4f4f4;
+    --container-bg: white;
+    --text-color: #333;
+    --border-color: #ccc;
+    --btn-bg: #28a745;
+    --btn-hover: #218838;
+    --delete-bg: #dc3545;
+    --delete-hover: #c82333;
+    --completed-color: #888;
+    --item-border: #eee;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+body.dark-theme {
+    --bg-color: #333;
+    --container-bg: #444;
+    --text-color: #fff;
+    --border-color: #666;
+    --btn-bg: #28a745;
+    --btn-hover: #218838;
+    --delete-bg: #dc3545;
+    --delete-hover: #c82333;
+    --completed-color: #aaa;
+    --item-border: #555;
+    --shadow-color: rgba(255, 255, 255, 0.1);
+}
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+    background-color: var(--bg-color);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -9,16 +37,36 @@ body {
 }
 
 .container {
-    background-color: white;
+    background-color: var(--container-bg);
     padding: 20px;
     border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 10px var(--shadow-color);
     width: 300px;
 }
 
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
 h1 {
-    text-align: center;
-    color: #333;
+    color: var(--text-color);
+    margin: 0;
+}
+
+#theme-toggle {
+    background-color: var(--btn-bg);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#theme-toggle:hover {
+    background-color: var(--btn-hover);
 }
 
 .input-section {
@@ -29,13 +77,13 @@ h1 {
 #todo-input {
     flex: 1;
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-color);
     border-radius: 4px 0 0 4px;
 }
 
 #add-btn {
     padding: 10px;
-    background-color: #28a745;
+    background-color: var(--btn-bg);
     color: white;
     border: none;
     border-radius: 0 4px 4px 0;
@@ -43,7 +91,7 @@ h1 {
 }
 
 #add-btn:hover {
-    background-color: #218838;
+    background-color: var(--btn-hover);
 }
 
 #todo-list {
@@ -55,7 +103,7 @@ h1 {
     display: flex;
     align-items: center;
     padding: 10px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--item-border);
 }
 
 .todo-text {
@@ -63,7 +111,7 @@ h1 {
 }
 
 .delete-btn {
-    background-color: #dc3545;
+    background-color: var(--delete-bg);
     color: white;
     border: none;
     padding: 5px 10px;
@@ -72,10 +120,10 @@ h1 {
 }
 
 .delete-btn:hover {
-    background-color: #c82333;
+    background-color: var(--delete-hover);
 }
 
 .completed {
     text-decoration: line-through;
-    color: #888;
+    color: var(--completed-color);
 }
